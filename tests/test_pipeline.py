@@ -154,3 +154,11 @@ def test_cli_predict_and_evaluate(toy_folder, tmp_path, capsys):
     sys.argv = ["evaluate", "--checkpoint", str(out / "best.pt"), "--out", str(tmp_path / "ev")]
     ev.main()
     assert (tmp_path / "ev" / "confusion_matrix.png").exists()
+
+
+def test_mode_specific_defaults_and_overrides():
+    probe = parse_args(["--mode", "linear_probe"])
+    tune = parse_args(["--mode", "finetune"])
+    assert probe.lr > tune.lr and probe.epochs > tune.epochs and probe.patience > tune.patience
+    custom = parse_args(["--mode", "linear_probe", "--lr", "0.003", "--epochs", "7"])
+    assert (custom.lr, custom.epochs, custom.patience) == (0.003, 7, probe.patience)

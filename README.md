@@ -10,7 +10,7 @@ Insurers receive thousands of claim photos. Sorting them by damage type (dent, s
   | Mode | What trains | Why include it |
   |---|---|---|
   | From scratch | Every weight, from random | Baseline without transfer learning |
-  | Linear probe | Only a new classifier head; the ImageNet backbone is frozen | Cheapest form of transfer learning |
+  | Linear probe | Only a new classifier head; the ImageNet backbone is frozen. Uses a 10× higher learning rate and up to 50 epochs | Cheapest form of transfer learning |
   | Full fine-tuning | Everything, with a 10× smaller learning rate for the backbone | Adapts the pretrained features to car damage |
 - **Handles small, imbalanced data:** stratified splits, training-only augmentation, inverse-frequency class weights, label smoothing, early stopping on validation macro-F1, and the best checkpoint (not the last) kept for testing.
 - **Reports more than accuracy:** per-class precision, recall and F1, macro-F1, and a confusion matrix, averaged over several random splits because the test set is small.
@@ -19,7 +19,7 @@ Insurers receive thousands of claim photos. Sorting them by damage type (dent, s
 
 ## Results
 
-EfficientNet-B0 on `tahaman/DamageCarDataset`: 6 damage types, 15 epochs, averaged over 3 stratified splits (seeds 42, 7, 123), each with 30 test images (5 per class). Random guessing would score about 0.17.
+EfficientNet-B0 on `tahaman/DamageCarDataset`: 6 damage types, 15 epochs and learning rate 1e-3 for every mode, averaged over 3 stratified splits (seeds 42, 7, 123), each with 30 test images (5 per class). Random guessing would score about 0.17.
 
 | Mode | Trainable params | Test accuracy (mean ± sd) | Test macro-F1 (mean ± sd) |
 |---|---|---|---|
@@ -32,7 +32,7 @@ EfficientNet-B0 on `tahaman/DamageCarDataset`: 6 damage types, 15 epochs, averag
 **What the results show**
 - **Training from scratch failed.** With about 90 training images, a randomly initialised network predicted a single class for every image, which is exactly chance level.
 - **Full fine-tuning was clearly best,** at roughly 2.5× chance accuracy, consistently across all three splits.
-- **The linear probe stayed near chance.** Its training loss stayed high, which suggests the head was under-trained: with ~6 batches per epoch it got fewer than 100 optimizer steps at a learning rate tuned for fine-tuning. A higher learning rate or more epochs for this mode is the obvious next experiment.
+- **The linear probe stayed near chance.** Its training loss stayed high, which suggests the head was under-trained: with ~6 batches per epoch it got fewer than 100 optimizer steps at a learning rate tuned for fine-tuning. The linear probe now has its own settings (learning rate 1e-2, up to 50 epochs, patience 15); rerun the comparison to update this table.
 - **Absolute accuracy is modest.** 41% across six visually similar classes from 150 photos is a small-data result, not a production model.
 
 **What Grad-CAM shows**
@@ -52,7 +52,7 @@ Per-class reports and confusion matrices for every run are in [`results/`](resul
 pip install -r requirements.txt
 python -m pytest -q tests                 # fast offline tests on synthetic images
 
-python -m src.compare --epochs 15 --seeds 42 7 123   # all three modes over 3 splits, writes results/
+python -m src.compare --seeds 42 7 123   # all three modes over 3 splits, writes results/
 python -m src.train --mode finetune       # or train a single mode
 
 python -m src.predict --checkpoint results/finetune/best.pt --image car.jpg --gradcam heatmap.png

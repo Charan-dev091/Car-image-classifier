@@ -1,6 +1,6 @@
 """Run all three training modes over one or more random splits and compare them.
 
-    python -m src.compare --epochs 15 --seeds 42 7 123
+    python -m src.compare --seeds 42 7 123
 
 With a small test set one run is noisy, so each seed gives a different stratified
 split and the summary reports the mean and spread across seeds.
@@ -28,7 +28,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", default=DEFAULT_DATA)
     ap.add_argument("--arch", default=DEFAULT_ARCH)
-    ap.add_argument("--epochs", type=int, default=15)
+    ap.add_argument("--epochs", type=int, default=None,
+                    help="Same epoch count for every mode. By default each mode uses its own (see train.MODE_DEFAULTS).")
     ap.add_argument("--seeds", type=int, nargs="+", default=[42, 7, 123])
     ap.add_argument("--out", default="results")
     args = ap.parse_args()
@@ -40,8 +41,9 @@ def main() -> None:
         for mode in MODES:
             print(f"\n===== {mode} | seed {seed} =====")
             run_dir = out / mode if seed == args.seeds[0] else out / "extra_seeds" / f"{mode}_seed{seed}"
-            argv = ["--data", args.data, "--arch", args.arch, "--mode", mode, "--epochs", str(args.epochs),
-                    "--seed", str(seed), "--out", str(run_dir)]
+            argv = ["--data", args.data, "--arch", args.arch, "--mode", mode, "--seed", str(seed), "--out", str(run_dir)]
+            if args.epochs is not None:
+                argv += ["--epochs", str(args.epochs)]
             if mode == "scratch" or seed != args.seeds[0]:
                 argv += ["--no-gradcam"]
             results[mode].append(run(parse_args(argv)))
@@ -61,7 +63,8 @@ def main() -> None:
         rows.append(f"| {LABELS[mode].replace(chr(10), ' ')} | {r0['trainable_params']:,} ({pct:.3g}%) "
                     f"| {acc:.3f} ± {acc_sd:.3f} | {f1:.3f} ± {f1_sd:.3f} |")
     table = "\n".join(rows)
-    header = (f"Dataset: `{args.data}` · Model: `{args.arch}` · Seeds: {args.seeds} · "
+    settings = " · ".join(f"{m}: lr {results[m][0]['lr']}, max {results[m][0]['epochs']} epochs" for m in MODES)
+    header = (f"Dataset: `{args.data}` · Model: `{args.arch}` · Seeds: {args.seeds} · {settings} · "
               f"Test images per split: {results['finetune'][0]['test_images']}")
     (out / "summary.md").write_text(f"{header}\n\n{table}\n")
     (out / "summary.json").write_text(json.dumps({"seeds": args.seeds, "runs": results}, indent=2))
