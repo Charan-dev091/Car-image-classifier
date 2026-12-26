@@ -13,7 +13,7 @@ Insurers receive thousands of claim photos. Sorting them by damage type (dent, s
   | Linear probe | Only a new classifier head; the ImageNet backbone is frozen | Cheapest form of transfer learning |
   | Full fine-tuning | Everything, with a 10× smaller learning rate for the backbone | Adapts the pretrained features to car damage |
 - **Handles small, imbalanced data:** stratified splits, training-only augmentation, inverse-frequency class weights, label smoothing, early stopping on validation macro-F1, and the best checkpoint (not the last) kept for testing.
-- **Reports more than accuracy:** per-class precision, recall and F1, macro-F1, and a confusion matrix.
+- **Reports more than accuracy:** per-class precision, recall and F1, macro-F1, and a confusion matrix, averaged over several random splits because the test set is small.
 - **Explains predictions with Grad-CAM**, implemented from scratch, to check the model focuses on the damage rather than background shortcuts.
 - **Works with any dataset:** any Hugging Face image dataset with an image and a label column, or a local folder of `class_name/image` files, and any [timm](https://github.com/huggingface/pytorch-image-models) model.
 
@@ -21,7 +21,7 @@ Insurers receive thousands of claim photos. Sorting them by damage type (dent, s
 
 *Run the [Colab notebook](notebooks/colab_train.ipynb) and paste the table from `results/summary.md` here, along with `results/comparison.png` and `results/finetune/gradcam.png`.*
 
-| Mode | Trainable params | Test accuracy | Test macro-F1 |
+| Mode | Trainable params | Test accuracy (mean ± sd) | Test macro-F1 (mean ± sd) |
 |---|---|---|---|
 | From scratch | — | — | — |
 | Linear probe | — | — | — |
@@ -36,7 +36,7 @@ Insurers receive thousands of claim photos. Sorting them by damage type (dent, s
 pip install -r requirements.txt
 python -m pytest -q tests                 # fast offline tests on synthetic images
 
-python -m src.compare --epochs 15         # train all three modes, write results/
+python -m src.compare --epochs 15 --seeds 42 7 123   # all three modes over 3 splits, writes results/
 python -m src.train --mode finetune       # or train a single mode
 
 python -m src.predict --checkpoint results/finetune/best.pt --image car.jpg --gradcam heatmap.png
@@ -63,11 +63,13 @@ results/        metrics and figures from your run
 
 ## Dataset
 
-Default: [`tahaman/DamageCarDataset`](https://huggingface.co/datasets/tahaman/DamageCarDataset) on Hugging Face (Apache-2.0), with 150 labeled photos across 5 damage types and a 125/25 train/test split. The training script holds out 20% of the training images for validation.
+Default: [`tahaman/DamageCarDataset`](https://huggingface.co/datasets/tahaman/DamageCarDataset) on Hugging Face (Apache-2.0): 150 labeled photos across six damage types (crack, dent, glass shatter, lamp broken, scratch, tire flat).
+
+**The published test split holds only one class (crack),** so scores on it can't measure the other five. The code therefore pools all images and makes its own stratified 60/20/20 train/validation/test split, so every class appears in every split. Use `--use-given-splits` to keep the original split, and the code will warn about any classes it is missing.
 
 ## Limitations
 
-- **The dataset is small.** With about 25 test images, one image changes accuracy by 4 points. Treat results as indicative and rerun with different `--seed` values to see the spread.
+- **The dataset is small.** Each test split has about 30 images, so one image moves accuracy by about 3 points. That's why results are averaged over several random splits and reported with their spread.
 - **One label per image.** Real claims often show several kinds of damage at once; a production system would use multi-label classification or object detection (for example on [CarDD](https://cardd-ustc.github.io)).
 - **Not a claims decision.** A model like this should help route and prioritize claims, with people making the final decision.
 

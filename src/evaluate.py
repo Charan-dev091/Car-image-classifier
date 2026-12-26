@@ -109,7 +109,8 @@ def main() -> None:
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model, meta = load_checkpoint(args.checkpoint, device)
-    splits = load_splits(args.data or meta["data"], seed=meta["seed"])
+    splits = load_splits(args.data or meta["data"], meta.get("val_frac", 0.2), meta.get("test_frac", 0.2),
+                         meta["seed"], meta.get("use_given_splits", False))
     out = Path(args.out or Path(args.checkpoint).parent)
     m = evaluate(model, splits, meta, out, device)
     print(f"accuracy={m['accuracy']:.3f}  macro_f1={m['macro_f1']:.3f}  ->  {out}")

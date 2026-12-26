@@ -87,19 +87,41 @@ def _load_folder(root: str | Path) -> tuple[dict, list[str]]:
     return {"train": items}, classes
 
 
-def load_splits(source: str, val_frac: float = 0.2, test_frac: float = 0.2, seed: int = 42) -> Splits:
-    """Return train/val/test splits. Missing splits are carved out of train, stratified by class."""
+def load_splits(source: str, val_frac: float = 0.2, test_frac: float = 0.2, seed: int = 42,
+                use_given_splits: bool = False) -> Splits:
+    """Return train/val/test splits, stratified by class.
+
+    By default every image is pooled and re-split so each class appears in train,
+    validation and test in the same proportion. Published splits are not always
+    stratified: tahaman/DamageCarDataset's test split, for example, holds only one
+    class. Pass use_given_splits=True to keep a dataset's own splits instead.
+    """
     raw, classes = _load_folder(source) if Path(source).is_dir() else _load_hf(source)
 
-    train = raw.get("train", [])
-    test = raw.get("test")
-    val = raw.get("validation") or raw.get("valid") or raw.get("val")
+    if use_given_splits:
+        train = raw.get("train", [])
+        test = raw.get("test")
+        val = raw.get("validation") or raw.get("valid") or raw.get("val")
+        if test is None:
+            train, test = _stratified_split(train, test_frac, seed)
+        if val is None:
+            train, val = _stratified_split(train, val_frac, seed + 1)
+    else:
+        pooled = [item for split in raw.values() for item in split]
+        train, test = _stratified_split(pooled, test_frac, seed)
+        train, val = _stratified_split(train, val_frac / (1 - test_frac), seed + 1)
 
-    if test is None:
-        train, test = _stratified_split(train, test_frac, seed)
-    if val is None:
-        train, val = _stratified_split(train, val_frac, seed + 1)
-    return Splits(train=train, val=val, test=test, classes=classes)
+    splits = Splits(train=train, val=val, test=test, classes=classes)
+    _warn_missing_classes(splits)
+    return splits
+
+
+def _warn_missing_classes(splits: Splits) -> None:
+    for name in ("train", "val", "test"):
+        present = {y for _, y in getattr(splits, name)}
+        missing = [c for i, c in enumerate(splits.classes) if i not in present]
+        if missing:
+            print(f"WARNING: {name} split has no images of {missing}; its metrics will not cover these classes.")
 
 
 def build_transforms(img_size: int, mean, std) -> tuple[T.Compose, T.Compose]:

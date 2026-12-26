@@ -104,10 +104,35 @@ def test_hf_loader_with_string_labels(monkeypatch):
         })
 
     monkeypatch.setattr(datasets, "load_dataset", fake_load)
-    s = load_splits("fake/DamageCarDataset", val_frac=0.25, seed=0)
+    s = load_splits("fake/DamageCarDataset", val_frac=0.2, test_frac=0.2, seed=0)
     assert s.classes == ["dent", "scratch", "tire flat"]
-    assert len(s.test) == 3 and len(s.train) + len(s.val) == 12
-    assert {y for _, y in s.val} == {0, 1, 2}
+    assert len(s.train) + len(s.val) + len(s.test) == 15
+    for split in (s.train, s.val, s.test):
+        assert {y for _, y in split} == {0, 1, 2}
+
+    given = load_splits("fake/DamageCarDataset", val_frac=0.25, seed=0, use_given_splits=True)
+    assert len(given.test) == 3
+
+
+def test_resplit_fixes_single_class_test_split(monkeypatch, capsys):
+    """Regression test: the real dataset's test split holds only one class."""
+    import datasets
+
+    def fake_load(name):
+        img = lambda: Image.new("RGB", (32, 32))
+        return datasets.DatasetDict({
+            "train": datasets.Dataset.from_dict({"image": [img() for _ in range(20)],
+                                                 "label": ["dent", "scratch"] * 10}),
+            "test": datasets.Dataset.from_dict({"image": [img() for _ in range(5)], "label": ["crack"] * 5}),
+        })
+
+    monkeypatch.setattr(datasets, "load_dataset", fake_load)
+    load_splits("fake/skewed", use_given_splits=True)
+    assert "WARNING: test split has no images of ['dent', 'scratch']" in capsys.readouterr().out
+
+    s = load_splits("fake/skewed", seed=0)
+    assert {s.classes[y] for _, y in s.test} == {"crack", "dent", "scratch"}
+    assert "WARNING" not in capsys.readouterr().out
 
 
 def test_cli_predict_and_evaluate(toy_folder, tmp_path, capsys):

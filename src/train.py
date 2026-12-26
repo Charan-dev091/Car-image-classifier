@@ -47,7 +47,9 @@ def parse_args(argv=None):
     ap.add_argument("--img-size", type=int, default=224)
     ap.add_argument("--patience", type=int, default=5, help="Early stopping patience (epochs)")
     ap.add_argument("--val-frac", type=float, default=0.2)
-    ap.add_argument("--test-frac", type=float, default=0.2, help="Used only if the dataset has no test split")
+    ap.add_argument("--test-frac", type=float, default=0.2)
+    ap.add_argument("--use-given-splits", action="store_true",
+                    help="Keep the dataset's own train/test splits instead of re-splitting stratified by class")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--out", default=None, help="Output folder (default: runs/<mode>)")
@@ -61,7 +63,7 @@ def run(args) -> dict:
     out = Path(args.out or f"runs/{args.mode}")
     out.mkdir(parents=True, exist_ok=True)
 
-    splits = load_splits(args.data, args.val_frac, args.test_frac, args.seed)
+    splits = load_splits(args.data, args.val_frac, args.test_frac, args.seed, args.use_given_splits)
     print(splits.summary())
     n_classes = len(splits.classes)
 
@@ -70,7 +72,7 @@ def run(args) -> dict:
     mean, std = list(cfg["mean"]), list(cfg["std"])
     trainable, total = count_trainable(model)
     print(f"{args.arch} | mode={args.mode} | trainable params {trainable:,} of {total:,} "
-          f"({100 * trainable / total:.2g}%) | device={device}")
+          f"({100 * trainable / total:.3g}%) | device={device}")
 
     train_tf, eval_tf = build_transforms(args.img_size, mean, std)
     train_dl = DataLoader(ImageDataset(splits.train, train_tf), batch_size=args.batch_size, shuffle=True,
@@ -82,7 +84,8 @@ def run(args) -> dict:
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs)
 
     meta = {"arch": args.arch, "mode": args.mode, "classes": splits.classes, "img_size": args.img_size,
-            "mean": mean, "std": std, "data": args.data, "seed": args.seed}
+            "mean": mean, "std": std, "data": args.data, "seed": args.seed,
+            "val_frac": args.val_frac, "test_frac": args.test_frac, "use_given_splits": args.use_given_splits}
     history, best_f1, best_epoch, stale = [], -1.0, 0, 0
 
     for epoch in range(1, args.epochs + 1):
