@@ -1,0 +1,573 @@
+{
+  "seeds": [
+    42,
+    7,
+    123
+  ],
+  "runs": {
+    "scratch": [
+      {
+        "mode": "scratch",
+        "arch": "efficientnet_b0.ra_in1k",
+        "test_images": 30,
+        "accuracy": 0.16666666666666666,
+        "macro_f1": 0.047619047619047616,
+        "per_class": {
+          "crack": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "dent": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "glass shatter": {
+            "precision": 0.16666666666666666,
+            "recall": 1.0,
+            "f1-score": 0.2857142857142857,
+            "support": 5.0
+          },
+          "lamp broken": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "scratch": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "tire flat": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "accuracy": 0.16666666666666666,
+          "macro avg": {
+            "precision": 0.027777777777777776,
+            "recall": 0.16666666666666666,
+            "f1-score": 0.047619047619047616,
+            "support": 30.0
+          },
+          "weighted avg": {
+            "precision": 0.027777777777777776,
+            "recall": 0.16666666666666666,
+            "f1-score": 0.04761904761904761,
+            "support": 30.0
+          }
+        },
+        "best_epoch": 1,
+        "best_val_macro_f1": 0.047619047619047616,
+        "trainable_params": 4015234,
+        "total_params": 4015234
+      },
+      {
+        "mode": "scratch",
+        "arch": "efficientnet_b0.ra_in1k",
+        "test_images": 30,
+        "accuracy": 0.16666666666666666,
+        "macro_f1": 0.047619047619047616,
+        "per_class": {
+          "crack": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "dent": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "glass shatter": {
+            "precision": 0.16666666666666666,
+            "recall": 1.0,
+            "f1-score": 0.2857142857142857,
+            "support": 5.0
+          },
+          "lamp broken": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "scratch": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "tire flat": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "accuracy": 0.16666666666666666,
+          "macro avg": {
+            "precision": 0.027777777777777776,
+            "recall": 0.16666666666666666,
+            "f1-score": 0.047619047619047616,
+            "support": 30.0
+          },
+          "weighted avg": {
+            "precision": 0.027777777777777776,
+            "recall": 0.16666666666666666,
+            "f1-score": 0.04761904761904761,
+            "support": 30.0
+          }
+        },
+        "best_epoch": 1,
+        "best_val_macro_f1": 0.047619047619047616,
+        "trainable_params": 4015234,
+        "total_params": 4015234
+      },
+      {
+        "mode": "scratch",
+        "arch": "efficientnet_b0.ra_in1k",
+        "test_images": 30,
+        "accuracy": 0.16666666666666666,
+        "macro_f1": 0.047619047619047616,
+        "per_class": {
+          "crack": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "dent": {
+            "precision": 0.16666666666666666,
+            "recall": 1.0,
+            "f1-score": 0.2857142857142857,
+            "support": 5.0
+          },
+          "glass shatter": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "lamp broken": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "scratch": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "tire flat": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "accuracy": 0.16666666666666666,
+          "macro avg": {
+            "precision": 0.027777777777777776,
+            "recall": 0.16666666666666666,
+            "f1-score": 0.047619047619047616,
+            "support": 30.0
+          },
+          "weighted avg": {
+            "precision": 0.027777777777777776,
+            "recall": 0.16666666666666666,
+            "f1-score": 0.04761904761904761,
+            "support": 30.0
+          }
+        },
+        "best_epoch": 1,
+        "best_val_macro_f1": 0.047619047619047616,
+        "trainable_params": 4015234,
+        "total_params": 4015234
+      }
+    ],
+    "linear_probe": [
+      {
+        "mode": "linear_probe",
+        "arch": "efficientnet_b0.ra_in1k",
+        "test_images": 30,
+        "accuracy": 0.23333333333333334,
+        "macro_f1": 0.19537037037037033,
+        "per_class": {
+          "crack": {
+            "precision": 0.14285714285714285,
+            "recall": 0.2,
+            "f1-score": 0.16666666666666666,
+            "support": 5.0
+          },
+          "dent": {
+            "precision": 0.3333333333333333,
+            "recall": 0.2,
+            "f1-score": 0.25,
+            "support": 5.0
+          },
+          "glass shatter": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "lamp broken": {
+            "precision": 0.4,
+            "recall": 0.8,
+            "f1-score": 0.5333333333333333,
+            "support": 5.0
+          },
+          "scratch": {
+            "precision": 0.25,
+            "recall": 0.2,
+            "f1-score": 0.2222222222222222,
+            "support": 5.0
+          },
+          "tire flat": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "accuracy": 0.23333333333333334,
+          "macro avg": {
+            "precision": 0.1876984126984127,
+            "recall": 0.23333333333333336,
+            "f1-score": 0.19537037037037033,
+            "support": 30.0
+          },
+          "weighted avg": {
+            "precision": 0.18769841269841267,
+            "recall": 0.23333333333333334,
+            "f1-score": 0.19537037037037036,
+            "support": 30.0
+          }
+        },
+        "best_epoch": 2,
+        "best_val_macro_f1": 0.17525062656641602,
+        "trainable_params": 7686,
+        "total_params": 4015234
+      },
+      {
+        "mode": "linear_probe",
+        "arch": "efficientnet_b0.ra_in1k",
+        "test_images": 30,
+        "accuracy": 0.06666666666666667,
+        "macro_f1": 0.07326007326007326,
+        "per_class": {
+          "crack": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "dent": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "glass shatter": {
+            "precision": 0.5,
+            "recall": 0.2,
+            "f1-score": 0.2857142857142857,
+            "support": 5.0
+          },
+          "lamp broken": {
+            "precision": 0.125,
+            "recall": 0.2,
+            "f1-score": 0.15384615384615385,
+            "support": 5.0
+          },
+          "scratch": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "tire flat": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "accuracy": 0.06666666666666667,
+          "macro avg": {
+            "precision": 0.10416666666666667,
+            "recall": 0.06666666666666667,
+            "f1-score": 0.07326007326007326,
+            "support": 30.0
+          },
+          "weighted avg": {
+            "precision": 0.10416666666666667,
+            "recall": 0.06666666666666667,
+            "f1-score": 0.07326007326007325,
+            "support": 30.0
+          }
+        },
+        "best_epoch": 4,
+        "best_val_macro_f1": 0.20887445887445888,
+        "trainable_params": 7686,
+        "total_params": 4015234
+      },
+      {
+        "mode": "linear_probe",
+        "arch": "efficientnet_b0.ra_in1k",
+        "test_images": 30,
+        "accuracy": 0.2,
+        "macro_f1": 0.1852887852887853,
+        "per_class": {
+          "crack": {
+            "precision": 0.25,
+            "recall": 0.2,
+            "f1-score": 0.2222222222222222,
+            "support": 5.0
+          },
+          "dent": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "glass shatter": {
+            "precision": 0.16666666666666666,
+            "recall": 0.2,
+            "f1-score": 0.18181818181818182,
+            "support": 5.0
+          },
+          "lamp broken": {
+            "precision": 0.4,
+            "recall": 0.4,
+            "f1-score": 0.4,
+            "support": 5.0
+          },
+          "scratch": {
+            "precision": 0.25,
+            "recall": 0.4,
+            "f1-score": 0.3076923076923077,
+            "support": 5.0
+          },
+          "tire flat": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "accuracy": 0.2,
+          "macro avg": {
+            "precision": 0.17777777777777778,
+            "recall": 0.20000000000000004,
+            "f1-score": 0.1852887852887853,
+            "support": 30.0
+          },
+          "weighted avg": {
+            "precision": 0.17777777777777776,
+            "recall": 0.2,
+            "f1-score": 0.1852887852887853,
+            "support": 30.0
+          }
+        },
+        "best_epoch": 10,
+        "best_val_macro_f1": 0.15572390572390574,
+        "trainable_params": 7686,
+        "total_params": 4015234
+      }
+    ],
+    "finetune": [
+      {
+        "mode": "finetune",
+        "arch": "efficientnet_b0.ra_in1k",
+        "test_images": 30,
+        "accuracy": 0.36666666666666664,
+        "macro_f1": 0.33399008399008395,
+        "per_class": {
+          "crack": {
+            "precision": 0.25,
+            "recall": 0.4,
+            "f1-score": 0.3076923076923077,
+            "support": 5.0
+          },
+          "dent": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "glass shatter": {
+            "precision": 0.6666666666666666,
+            "recall": 0.4,
+            "f1-score": 0.5,
+            "support": 5.0
+          },
+          "lamp broken": {
+            "precision": 0.5,
+            "recall": 0.6,
+            "f1-score": 0.5454545454545454,
+            "support": 5.0
+          },
+          "scratch": {
+            "precision": 0.25,
+            "recall": 0.2,
+            "f1-score": 0.2222222222222222,
+            "support": 5.0
+          },
+          "tire flat": {
+            "precision": 0.3333333333333333,
+            "recall": 0.6,
+            "f1-score": 0.42857142857142855,
+            "support": 5.0
+          },
+          "accuracy": 0.36666666666666664,
+          "macro avg": {
+            "precision": 0.3333333333333333,
+            "recall": 0.36666666666666664,
+            "f1-score": 0.33399008399008395,
+            "support": 30.0
+          },
+          "weighted avg": {
+            "precision": 0.33333333333333326,
+            "recall": 0.36666666666666664,
+            "f1-score": 0.33399008399008395,
+            "support": 30.0
+          }
+        },
+        "best_epoch": 6,
+        "best_val_macro_f1": 0.3606060606060606,
+        "trainable_params": 4015234,
+        "total_params": 4015234
+      },
+      {
+        "mode": "finetune",
+        "arch": "efficientnet_b0.ra_in1k",
+        "test_images": 30,
+        "accuracy": 0.43333333333333335,
+        "macro_f1": 0.4051781551781552,
+        "per_class": {
+          "crack": {
+            "precision": 0.5,
+            "recall": 0.2,
+            "f1-score": 0.2857142857142857,
+            "support": 5.0
+          },
+          "dent": {
+            "precision": 0.3333333333333333,
+            "recall": 0.6,
+            "f1-score": 0.42857142857142855,
+            "support": 5.0
+          },
+          "glass shatter": {
+            "precision": 0.6666666666666666,
+            "recall": 0.4,
+            "f1-score": 0.5,
+            "support": 5.0
+          },
+          "lamp broken": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "scratch": {
+            "precision": 0.25,
+            "recall": 0.4,
+            "f1-score": 0.3076923076923077,
+            "support": 5.0
+          },
+          "tire flat": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1-score": 0.9090909090909091,
+            "support": 5.0
+          },
+          "accuracy": 0.43333333333333335,
+          "macro avg": {
+            "precision": 0.4305555555555556,
+            "recall": 0.43333333333333335,
+            "f1-score": 0.4051781551781552,
+            "support": 30.0
+          },
+          "weighted avg": {
+            "precision": 0.4305555555555556,
+            "recall": 0.43333333333333335,
+            "f1-score": 0.40517815517815514,
+            "support": 30.0
+          }
+        },
+        "best_epoch": 5,
+        "best_val_macro_f1": 0.40202020202020194,
+        "trainable_params": 4015234,
+        "total_params": 4015234
+      },
+      {
+        "mode": "finetune",
+        "arch": "efficientnet_b0.ra_in1k",
+        "test_images": 30,
+        "accuracy": 0.43333333333333335,
+        "macro_f1": 0.4298368298368298,
+        "per_class": {
+          "crack": {
+            "precision": 0.4,
+            "recall": 0.4,
+            "f1-score": 0.4,
+            "support": 5.0
+          },
+          "dent": {
+            "precision": 0.3333333333333333,
+            "recall": 0.2,
+            "f1-score": 0.25,
+            "support": 5.0
+          },
+          "glass shatter": {
+            "precision": 0.5,
+            "recall": 0.8,
+            "f1-score": 0.6153846153846154,
+            "support": 5.0
+          },
+          "lamp broken": {
+            "precision": 0.2,
+            "recall": 0.2,
+            "f1-score": 0.2,
+            "support": 5.0
+          },
+          "scratch": {
+            "precision": 0.3333333333333333,
+            "recall": 0.4,
+            "f1-score": 0.36363636363636365,
+            "support": 5.0
+          },
+          "tire flat": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1-score": 0.75,
+            "support": 5.0
+          },
+          "accuracy": 0.43333333333333335,
+          "macro avg": {
+            "precision": 0.4611111111111111,
+            "recall": 0.43333333333333335,
+            "f1-score": 0.4298368298368298,
+            "support": 30.0
+          },
+          "weighted avg": {
+            "precision": 0.4611111111111111,
+            "recall": 0.43333333333333335,
+            "f1-score": 0.42983682983682986,
+            "support": 30.0
+          }
+        },
+        "best_epoch": 5,
+        "best_val_macro_f1": 0.4487373737373737,
+        "trainable_params": 4015234,
+        "total_params": 4015234
+      }
+    ]
+  }
+}

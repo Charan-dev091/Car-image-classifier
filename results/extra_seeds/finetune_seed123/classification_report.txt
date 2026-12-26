@@ -1,0 +1,12 @@
+               precision    recall  f1-score   support
+
+        crack       0.40      0.40      0.40         5
+         dent       0.33      0.20      0.25         5
+glass shatter       0.50      0.80      0.62         5
+  lamp broken       0.20      0.20      0.20         5
+      scratch       0.33      0.40      0.36         5
+    tire flat       1.00      0.60      0.75         5
+
+     accuracy                           0.43        30
+    macro avg       0.46      0.43      0.43        30
+ weighted avg       0.46      0.43      0.43        30

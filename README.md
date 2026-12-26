@@ -19,13 +19,29 @@ Insurers receive thousands of claim photos. Sorting them by damage type (dent, s
 
 ## Results
 
-*Run the [Colab notebook](notebooks/colab_train.ipynb) and paste the table from `results/summary.md` here, along with `results/comparison.png` and `results/finetune/gradcam.png`.*
+EfficientNet-B0 on `tahaman/DamageCarDataset`: 6 damage types, 15 epochs, averaged over 3 stratified splits (seeds 42, 7, 123), each with 30 test images (5 per class). Random guessing would score about 0.17.
 
 | Mode | Trainable params | Test accuracy (mean ± sd) | Test macro-F1 (mean ± sd) |
 |---|---|---|---|
-| From scratch | — | — | — |
-| Linear probe | — | — | — |
-| Full fine-tuning | — | — | — |
+| From scratch (random weights) | 4,015,234 (100%) | 0.167 ± 0.000 | 0.048 ± 0.000 |
+| Linear probe (frozen backbone) | 7,686 (0.191%) | 0.167 ± 0.072 | 0.151 ± 0.055 |
+| Full fine-tuning | 4,015,234 (100%) | **0.411 ± 0.031** | **0.390 ± 0.041** |
+
+![Comparison of the three training modes](results/comparison.png)
+
+**What the results show**
+- **Training from scratch failed.** With about 90 training images, a randomly initialised network predicted a single class for every image, which is exactly chance level.
+- **Full fine-tuning was clearly best,** at roughly 2.5× chance accuracy, consistently across all three splits.
+- **The linear probe stayed near chance.** Its training loss stayed high, which suggests the head was under-trained: with ~6 batches per epoch it got fewer than 100 optimizer steps at a learning rate tuned for fine-tuning. A higher learning rate or more epochs for this mode is the obvious next experiment.
+- **Absolute accuracy is modest.** 41% across six visually similar classes from 150 photos is a small-data result, not a production model.
+
+**What Grad-CAM shows**
+
+![Grad-CAM on test images](results/finetune/gradcam.png)
+
+Sometimes the model looks at the damage itself, such as the dent on a front bumper. Often it looks at headlights or wheels instead, which explains confusions such as *crack → lamp broken* and *dent → tire flat*. The model has partly learned **where on the car** damage tends to be, rather than what the damage looks like. More data, tighter crops around the damage, or a detection model would address this.
+
+Per-class reports and confusion matrices for every run are in [`results/`](results/).
 
 ## Quick start
 
